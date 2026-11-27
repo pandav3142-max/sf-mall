@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Baloo Bhai 2', 'Baloo 2';
+  --font-body: 'Nunito';
+  --font-gu: 'Noto Sans Gujarati';
+  --font-hi: 'Noto Sans Devanagari';
+}
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-white text-ink font-sans antialiased; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-4 md:px-6; }
+  .h2 { @apply font-display font-extrabold leading-tight text-[22px] md:text-[30px]; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-2xl font-extrabold transition-colors min-h-[44px]; }
+  .btn-pink { @apply btn bg-pink text-white hover:bg-pink-dark; }
+  .btn-navy { @apply btn bg-navy text-white hover:bg-[#1f236b]; }
+  .chip { @apply inline-flex items-center h-10 px-4 rounded-full border-[1.5px] text-sm font-extrabold whitespace-nowrap; }
+  .chip-on { @apply chip bg-navy text-white border-navy; }
+  .chip-off { @apply chip bg-white text-ink border-line hover:border-navy; }
+  .card { @apply bg-white rounded-[22px]; }
+  .scroll-row { @apply flex gap-3 overflow-x-auto pb-1.5 -mr-4 pr-4 md:mr-0 md:pr-0; scrollbar-width: none; }
+  .scroll-row::-webkit-scrollbar { display: none; }
+}
+
+:focus-visible { outline: 3px solid #2A2F86; outline-offset: 2px; }
