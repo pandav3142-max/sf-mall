@@ -26,3 +26,17 @@ body { @apply bg-white text-ink font-sans antialiased; }
 }
 
 :focus-visible { outline: 3px solid #2A2F86; outline-offset: 2px; }
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.hero-progress {
+  transform-origin: left center;
+  animation: hero-progress 6s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-progress { animation: none; transform: scaleX(1); }
+}

@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react';
 import { notFound, useParams } from 'next/navigation';
 import { categories, getCategory, products } from '@/lib/data';
 import { useStore } from '@/components/Providers';
-import { Art, Breadcrumb, Icon, ProductCard } from '@/components/ui';
+import { Breadcrumb, CategoryPhoto, Icon, ProductCard } from '@/components/ui';
 
 export default function CategoryPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -83,15 +83,20 @@ export default function CategoryPage() {
           <span className="self-start rounded-full bg-white px-3 py-1.5 text-[13px] font-black text-navy">{items.length} {t.products}</span>
         </div>
         <div className="flex items-end">
-          <div className="w-[110px] md:w-40"><Art kind={cat.art} /></div>
+          <div className="h-[116px] w-[116px] shrink-0 overflow-hidden rounded-3xl border-4 border-white/80 bg-white shadow-md md:h-[168px] md:w-[168px]">
+            <CategoryPhoto cat={cat} />
+          </div>
         </div>
       </section>
 
       <div className="scroll-row gap-2.5">
         {categories.map((c) => (
           <Link key={c.slug} href={`/category/${c.slug}`} aria-current={c.slug === slug ? 'page' : undefined}
-            className={`flex h-12 shrink-0 items-center gap-2 rounded-full border-2 pl-[7px] pr-4 text-sm font-extrabold ${c.slug === slug ? 'border-pink bg-pink-soft text-pink-dark' : 'border-transparent bg-haze hover:border-line'}`}>
-            <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white"><Art kind={c.art} className="w-7" /></span>{tr(c.name)}
+            className={`flex h-12 shrink-0 items-center gap-2 rounded-full border-2 pl-[6px] pr-4 text-sm font-extrabold ${c.slug === slug ? 'border-pink bg-pink-soft text-pink-dark' : 'border-transparent bg-haze hover:border-line'}`}>
+            <span className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-white ring-1 ring-black/5">
+              <CategoryPhoto cat={c} />
+            </span>
+            {tr(c.name)}
           </Link>
         ))}
       </div>

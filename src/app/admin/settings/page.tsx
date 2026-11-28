@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useStore } from '@/components/Providers';
 import { useCallStatus, VideoIcon, WaIcon } from '@/components/WhatsApp';
-import { defaultSettings, waLink, type ShopSettings } from '@/lib/settings';
+import { defaultSettings, waLink, type HeroSlideConfig, type ShopSettings } from '@/lib/settings';
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -19,6 +19,8 @@ export default function AdminSettingsPage() {
   const set = <K extends keyof ShopSettings>(k: K, v: ShopSettings[K]) => { setForm({ ...form, [k]: v }); setSaved(false); };
   const setDay = (i: number, patch: Partial<ShopSettings['hours'][number]>) =>
     set('hours', form.hours.map((h, j) => (j === i ? { ...h, ...patch } : h)));
+  const setSlide = (i: number, patch: Partial<HeroSlideConfig>) =>
+    set('heroSlides', form.heroSlides.map((s, j) => (j === i ? { ...s, ...patch } : s)));
   const copyToWeekdays = () => set('hours', form.hours.map((h, j) => (j >= 1 && j <= 5 ? { ...form.hours[1] } : h)));
   const numberOk = /^\d{11,13}$/.test(form.whatsappNumber.replace(/\D/g, ''));
   const badDays = form.hours.filter((h) => h.open && h.from >= h.to).length;
@@ -105,6 +107,41 @@ export default function AdminSettingsPage() {
               {form.heroVideoUrl && (
                 <video key={form.heroVideoUrl} src={form.heroVideoUrl} poster={form.heroVideoPoster || undefined} muted loop autoPlay playsInline className="aspect-video w-full rounded-2xl bg-ink object-cover" />
               )}
+            </section>
+
+            {/* Hero carousel slides */}
+            <section className="card flex flex-col gap-4 p-5">
+              <div>
+                <h2 className="text-lg font-black">Hero carousel slides</h2>
+                <p className="mt-1 text-sm text-muted">Customize the 3 full-width slides on the homepage. Leave image empty to use the illustrated fallback.</p>
+              </div>
+              <div className="flex flex-col gap-4">
+                {form.heroSlides.map((s, i) => (
+                  <div key={s.id} className="flex flex-col gap-3 rounded-2xl border-2 border-line p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <b className="text-base">Slide {i + 1} · {s.id.toUpperCase()}</b>
+                      <label className="flex items-center gap-2 text-sm font-extrabold">
+                        <input type="checkbox" checked={!!s.useVideo} onChange={(e) => setSlide(i, { useVideo: e.target.checked })} className="h-4 w-4 accent-navy" />
+                        Use hero video on this slide
+                      </label>
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <label className="flex flex-col gap-1">
+                        <span className="text-xs font-extrabold text-muted">Desktop image URL</span>
+                        <input value={s.imageUrl} onChange={(e) => setSlide(i, { imageUrl: e.target.value })} placeholder="/images/hero-gear.jpg" className="h-11 rounded-xl border-2 border-line px-3 text-sm" />
+                      </label>
+                      <label className="flex flex-col gap-1">
+                        <span className="text-xs font-extrabold text-muted">Destination path</span>
+                        <input value={s.href} onChange={(e) => setSlide(i, { href: e.target.value })} placeholder="/category/gear" className="h-11 rounded-xl border-2 border-line px-3 text-sm" />
+                      </label>
+                    </div>
+                    {s.imageUrl && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={s.imageUrl} alt={`Slide ${i + 1} preview`} className="aspect-[16/5] w-full rounded-xl bg-haze object-cover" />
+                    )}
+                  </div>
+                ))}
+              </div>
             </section>
           </div>
 

@@ -3,13 +3,28 @@
 
 export type DayHours = { open: boolean; from: string; to: string }; // "10:00", "19:00"
 
+export type HeroSlideConfig = {
+  id: string;
+  imageUrl: string;
+  mobileImageUrl?: string;
+  href: string;
+  useVideo?: boolean;
+};
+
 export type ShopSettings = {
   whatsappNumber: string; // international format, digits only, e.g. 919876543210
   videoCallEnabled: boolean;
   hours: DayHours[]; // index 0 = Sunday … 6 = Saturday
-  heroVideoUrl: string; // mp4 / webm; empty = show illustrated banner
+  heroVideoUrl: string; // mp4 / webm; empty = show slide image
   heroVideoPoster: string;
+  heroSlides: HeroSlideConfig[];
 };
+
+export const defaultHeroSlides: HeroSlideConfig[] = [
+  { id: 'gear', imageUrl: '/images/hero-gear.jpg', href: '/category/gear', useVideo: true },
+  { id: 'toys', imageUrl: '/images/hero-toys.jpg', href: '/category/toys', useVideo: false },
+  { id: 'gifts', imageUrl: '/images/hero-gifts.jpg', href: '/category/gifts', useVideo: false },
+];
 
 export const defaultSettings: ShopSettings = {
   whatsappNumber: '919999999999',
@@ -24,8 +39,24 @@ export const defaultSettings: ShopSettings = {
     { open: true, from: '10:00', to: '17:00' },
   ],
   heroVideoUrl: '/videos/hero.webm',
-  heroVideoPoster: '',
+  heroVideoPoster: '/images/hero-gear.jpg',
+  heroSlides: defaultHeroSlides,
 };
+
+/** Merge stored settings with defaults so older localStorage entries keep working. */
+export function mergeSettings(raw: Partial<ShopSettings> | null | undefined): ShopSettings {
+  if (!raw) return defaultSettings;
+  const slides =
+    Array.isArray(raw.heroSlides) && raw.heroSlides.length === defaultHeroSlides.length
+      ? raw.heroSlides.map((s, i) => ({ ...defaultHeroSlides[i], ...s }))
+      : defaultHeroSlides;
+  return {
+    ...defaultSettings,
+    ...raw,
+    hours: Array.isArray(raw.hours) && raw.hours.length === 7 ? raw.hours : defaultSettings.hours,
+    heroSlides: slides,
+  };
+}
 
 const toMin = (hhmm: string) => {
   const [h, m] = hhmm.split(':').map(Number);

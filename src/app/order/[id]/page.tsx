@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { getProduct, rs } from '@/lib/data';
 import { useStore } from '@/components/Providers';
-import { Art, Icon } from '@/components/ui';
+import { Icon, Photo } from '@/components/ui';
 import { SeeOnCallLink, VideoCallCard } from '@/components/WhatsApp';
 
 const orderLines = [{ slug: 'anti-colic-bottle-250', qty: 1, meta: '250 ml' }, { slug: 'polka-party-frock', qty: 1, meta: '1–2 y' }, { slug: 'bath-duck-set-3', qty: 2, meta: '' }];
@@ -23,7 +23,7 @@ export default function OrderPage() {
           <span className="absolute left-[12%] top-[18px] h-2.5 w-2.5 rotate-[20deg] rounded-sm bg-sun" />
           <span className="absolute right-[18%] top-10 h-2 w-2 rounded-full bg-pink" />
           <span className="absolute bottom-[30px] left-[30%] h-1.5 w-3 -rotate-[25deg] rounded-sm bg-[#4DB6F5]" />
-          <div className="w-24 shrink-0 md:w-36"><Art kind="teddy" /></div>
+          <div className="h-24 w-24 shrink-0 overflow-hidden rounded-3xl border-4 border-white/90 shadow-md md:h-36 md:w-36"><Photo src="/images/products/teddy.jpg" /></div>
           <div className="z-[1] flex min-w-[260px] flex-1 flex-col gap-2">
             <span className="flex items-center gap-1.5 self-start rounded-full bg-leaf px-3 py-1.5 text-[13px] font-black text-white"><Icon name="check" size={16} stroke={3} />{t.placed}</span>
             <h1 className="font-display text-[26px] font-extrabold leading-tight md:text-4xl">{t.thanks}</h1>
@@ -77,7 +77,7 @@ export default function OrderPage() {
               <b className="text-lg">{t.orderItems}</b>
               {lines.map((l) => (
                 <div key={l.slug} className="flex items-center gap-3">
-                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl" style={{ background: l.p.tint }}><Art kind={l.p.art} className="w-[76%]" /></span>
+                  <span className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-haze"><Photo src={l.p.image} /></span>
                   <span className="flex min-w-0 flex-1 flex-col items-start gap-1"><b className="text-[15px]">{tr(l.p.name)}</b><span className="text-[13px] text-muted">{l.meta && `${l.meta} · `}{t.qty} {l.qty}</span><SeeOnCallLink message={t.waMsgOrder(id, tr(l.p.name))} /></span>
                   <b className="text-base">{rs(l.p.price * l.qty)}</b>
                 </div>
