@@ -6,7 +6,7 @@ import { WhatsAppFloat } from '@/components/WhatsApp';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'littlenest — Baby & kids store',
+  title: 'SFMALL-Baby & kids store',
   description: 'Feeding, diapering, toys and clothes for babies and kids. Delivered across India from Gujarat.',
 };
 

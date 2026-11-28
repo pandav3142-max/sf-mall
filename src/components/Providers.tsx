@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Lang, L } from '@/lib/data';
 import { dict, type Dict } from '@/lib/i18n';
-import { defaultSettings, type ShopSettings } from '@/lib/settings';
+import { defaultSettings, mergeSettings, type ShopSettings } from '@/lib/settings';
 
 export type CartLine = { slug: string; qty: number; variant?: string };
 
@@ -38,7 +38,7 @@ export function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const st = localStorage.getItem('shopSettings');
-      if (st) setSettings({ ...defaultSettings, ...JSON.parse(st) });
+      if (st) setSettings(mergeSettings(JSON.parse(st)));
       const l = localStorage.getItem('lang') as Lang | null;
       if (l && l in dict) setLangState(l);
       const c = localStorage.getItem('cart');

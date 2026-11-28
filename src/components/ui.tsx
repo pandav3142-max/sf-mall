@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import type { ArtKind, Product } from '@/lib/data';
+import type { Category, Product } from '@/lib/data';
 import { offPct, rs } from '@/lib/data';
 import { useStore } from './Providers';
 import { useState } from 'react';
@@ -41,9 +41,13 @@ export function Icon({ name, size = 22, className = '', stroke = 2, fill = 'none
   );
 }
 
-export function Art({ kind, className = '' }: { kind: ArtKind; className?: string }) {
+export function Photo({ src, alt = '', className = '' }: { src: string; alt?: string; className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={`/art/${kind}.svg`} alt="" className={`block h-auto select-none ${className || 'w-full'}`} draggable={false} />;
+  return <img src={src} alt={alt} loading="lazy" decoding="async" draggable={false} className={`block h-full w-full object-cover select-none ${className}`} />;
+}
+
+export function CategoryPhoto({ cat, className = '' }: { cat: Category; className?: string }) {
+  return <Photo src={cat.image} className={className} />;
 }
 
 export function ProductCard({ p }: { p: Product }) {
@@ -52,10 +56,10 @@ export function ProductCard({ p }: { p: Product }) {
   const [added, setAdded] = useState(false);
   const tag = p.tag === 'best' ? t.best : p.tag === 'new' ? t.isNew : '';
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[#ECEAF3] bg-white transition-shadow hover:shadow-[0_8px_24px_rgba(29,33,64,0.08)]">
+    <div className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-[#ECEAF3] bg-white transition-shadow hover:shadow-[0_8px_24px_rgba(29,33,64,0.08)]">
       <div className="relative">
-        <Link href={`/product/${p.slug}`} aria-label={tr(p.name)} className="flex aspect-square items-center justify-center" style={{ background: `radial-gradient(circle at 50% 40%, #fff 0%, ${p.tint} 70%)` }}>
-          <Art kind={p.art} className="w-[72%]" />
+        <Link href={`/product/${p.slug}`} aria-label={tr(p.name)} className="block aspect-square overflow-hidden bg-haze">
+          <Photo src={p.image} className="transition-transform duration-300 group-hover:scale-105" />
         </Link>
         <span className="absolute left-2.5 top-2.5 rounded-full bg-sun px-2.5 py-1 text-xs font-black">{offPct(p)}% {t.off}</span>
         {tag && <span className="absolute bottom-2.5 left-2.5 rounded-full bg-navy px-2.5 py-1 text-[11px] font-extrabold text-white">{tag}</span>}

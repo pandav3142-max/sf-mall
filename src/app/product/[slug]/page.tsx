@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { notFound, useParams, useRouter } from 'next/navigation';
-import { getCategory, getProduct, offPct, products, rs, type ArtKind } from '@/lib/data';
+import { getCategory, getProduct, offPct, products, rs } from '@/lib/data';
 import { useStore } from '@/components/Providers';
-import { Art, Breadcrumb, Icon, ProductCard, type IconName } from '@/components/ui';
+import { Breadcrumb, Icon, Photo, ProductCard, type IconName } from '@/components/ui';
 import { VideoCallCard } from '@/components/WhatsApp';
 
 const colours = [['#E3F0FF', '#C4DDFF', '#5B7CF5'], ['#FFE6EF', '#FFC6DB', '#E8457E'], ['#DFF6E7', '#BDEBCD', '#2FA866']];
@@ -29,7 +29,12 @@ export default function ProductPage() {
   const sizes: [string, number, number][] = [['S', Math.round(p.price * 0.86), Math.round(p.mrp * 0.86)], ['M', p.price, p.mrp], ['L', Math.round(p.price * 1.29), Math.round(p.mrp * 1.3)]];
   const sizeLabels = p.category === 'feeding' ? ['125 ml', '250 ml', '330 ml'] : p.category === 'clothes' ? ['0–1 y', '1–2 y', '2–3 y'] : ['Small', 'Standard', 'Large'];
   const [, price, mrp] = sizes[size];
-  const photos: ArtKind[] = [p.art, p.art, 'gift', 'teddy'];
+  const photos = [
+    p.image,
+    cat && cat.image !== p.image ? cat.image : '/images/products/bath-set.jpg',
+    '/images/products/gift.jpg',
+    '/images/products/teddy.jpg',
+  ];
   const ok = checked && /^\d{6}$/.test(pin) && !pin.startsWith('7');
   const similar = products.filter((x) => x.slug !== p.slug && (x.category === p.category || x.tag)).slice(0, 6);
   const trustIcons: IconName[] = ['ret', 'shield', 'lock'];
@@ -42,8 +47,8 @@ export default function ProductPage() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">
         {/* Gallery */}
         <div className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-[190px]">
-          <div className="relative flex aspect-square max-h-[600px] items-center justify-center rounded-[28px]" style={{ background: `radial-gradient(circle at 50% 40%,#fff 0%,${colours[col][0]} 55%,${colours[col][1]} 100%)` }}>
-            <Art kind={photos[photo]} className="w-[70%] max-w-[420px]" />
+          <div className="relative aspect-square max-h-[600px] overflow-hidden rounded-[28px] bg-haze ring-4" style={{ ['--tw-ring-color' as string]: colours[col][1] }}>
+            <Photo src={photos[photo]} />
             <span className="absolute left-4 top-4 rounded-full bg-sun px-3 py-1.5 text-sm font-black">{offPct(p)}% {t.off}</span>
             {p.tag && <span className="absolute bottom-4 left-4 rounded-full bg-navy px-2.5 py-1 text-xs font-extrabold text-white">{p.tag === 'best' ? t.best : t.isNew}</span>}
             <div className="absolute right-2.5 top-2.5 flex flex-col gap-1.5">
@@ -52,10 +57,10 @@ export default function ProductPage() {
             </div>
           </div>
           <div className="grid grid-cols-4 gap-2.5">
-            {photos.map((a, i) => (
+            {photos.map((src, i) => (
               <button key={i} type="button" onClick={() => setPhoto(i)} aria-label={`Photo ${i + 1}`} aria-pressed={i === photo}
-                className={`flex aspect-square items-center justify-center rounded-[18px] border-[3px] ${i === photo ? 'border-navy' : 'border-transparent'}`} style={{ background: colours[col][0] }}>
-                <Art kind={a} className="w-[70%]" />
+                className={`aspect-square overflow-hidden rounded-[18px] border-[3px] bg-haze ${i === photo ? 'border-navy' : 'border-transparent'}`}>
+                <Photo src={src} />
               </button>
             ))}
           </div>

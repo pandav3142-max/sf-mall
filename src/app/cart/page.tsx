@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { getProduct, rs } from '@/lib/data';
 import { useStore } from '@/components/Providers';
-import { Art, Icon } from '@/components/ui';
+import { Icon, Photo } from '@/components/ui';
 
 type Pay = 'upi' | 'card' | 'cod';
 
@@ -27,7 +27,7 @@ export default function CartPage() {
   if (lines.length === 0) {
     return (
       <div className="wrap flex flex-col items-center gap-4 py-20 text-center">
-        <div className="w-40"><Art kind="teddy" /></div>
+        <div className="h-44 w-44 overflow-hidden rounded-3xl border-4 border-white shadow-lg"><Photo src="/images/products/teddy.jpg" /></div>
         <h1 className="h2">{t.emptyCart}</h1>
         <Link href="/" className="btn-pink h-[52px] px-8 text-base">{t.startShopping}</Link>
       </div>
@@ -72,7 +72,7 @@ export default function CartPage() {
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
           <div className="flex min-w-0 flex-1 flex-col gap-4">
             <div className="flex items-center gap-3 rounded-[18px] bg-leaf-soft px-4 py-3.5">
-              <span className="w-10 shrink-0"><Art kind="gift" /></span>
+              <span className="h-11 w-11 shrink-0 overflow-hidden rounded-2xl border-2 border-white shadow-sm"><Photo src="/images/products/gift.jpg" /></span>
               <span className="flex flex-1 flex-col gap-1.5"><b className="text-sm text-leaf-dark">{t.freeShip}</b><span className="h-1.5 overflow-hidden rounded-full bg-[#B7E5C6]"><span className="block h-full w-full bg-leaf" /></span></span>
             </div>
 
@@ -80,7 +80,7 @@ export default function CartPage() {
               <div className="flex items-center justify-between pb-1 pt-3"><h1 className="text-lg font-black">{t.myCart}</h1><span className="text-sm text-muted">{cart.reduce((a, c) => a + c.qty, 0)} {t.items}</span></div>
               {lines.map((l) => (
                 <div key={l.slug} className="flex gap-3.5 border-t border-[#F0EEF6] py-3.5">
-                  <Link href={`/product/${l.slug}`} className="flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-[18px]" style={{ background: l.p.tint }}><Art kind={l.p.art} className="w-[76%]" /></Link>
+                  <Link href={`/product/${l.slug}`} className="h-[88px] w-[88px] shrink-0 overflow-hidden rounded-[18px] bg-haze"><Photo src={l.p.image} /></Link>
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
                     <b className="text-[15px] leading-snug">{tr(l.p.name)}</b>
                     {l.variant && <span className="text-[13px] text-muted">{l.variant}</span>}

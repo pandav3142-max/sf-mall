@@ -27,14 +27,14 @@ export function Header() {
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Home">
           <span className="hidden h-10 w-10 items-center justify-center rounded-xl bg-pink-soft text-pink sm:flex"><Icon name="heart" size={26} stroke={2.2} /></span>
           <span className="flex flex-col leading-none">
-            <b className="font-display text-[24px] font-extrabold text-pink sm:text-[26px]">little<span className="text-navy">nest</span></b>
-            <span className="text-[9px] font-extrabold tracking-[1px] text-muted sm:text-[10px]">[BRAND NAME]</span>
+            <b className="font-display text-[24px] font-extrabold text-pink sm:text-[26px]">SF<span className="text-navy">MALL</span></b>
+            <span className="text-[9px] font-extrabold tracking-[1px] text-muted sm:texpAx]">  Baby & Kids Store</span>
           </span>
         </Link>
 
         <button type="button" className="hidden h-12 items-center gap-2 px-3 text-left md:flex">
           <Icon name="pin" className="text-pink" />
-          <span className="flex flex-col leading-tight"><span className="text-xs text-muted">{t.deliverTo}</span><b className="text-sm">Ahmedabad 380001</b></span>
+          <span className="flex flex-col leading-tight"><span className="text-xs text-muted">{t.deliverTo}</span><b className="text-sm">Surat 395006</b></span>
         </button>
 
         <label className="order-3 flex h-[52px] flex-[1_1_100%] items-center gap-2.5 rounded-2xl border-[1.5px] border-[#E4E0F2] bg-haze pl-4 pr-[7px] md:order-none md:flex-[1_1_300px]">
